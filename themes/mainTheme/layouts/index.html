@@ -1,11 +1,11 @@
 {{ define "main" }}
-{{ $home := hugo.Data.home }}
+{{ $homeData := hugo.Data.home }}
 
 <div id="home-banner">
   <div id="home-slogan">
     <noscript>
-      <span class="noscript-tag float-down">
-        <span class="inline-icon" aria-hidden="true">{{ partial "svg.html" "warning.svg" }}</span> 你的瀏覽器未開啟 JavaScript，部分特效可能不可用（是個勇士）
+      <span class="home-noscript-tag float-down">
+        <span class="home-inline-icon" aria-hidden="true">{{ partial "svg.html" "warning.svg" }}</span> 你的瀏覽器未開啟 JavaScript，部分特效可能不可用（是個勇士）
       </span>
     </noscript>
     <h1 class="float-down">「那樣的未來，不如將其毀滅吧</h1>
@@ -14,24 +14,24 @@
   <p id="home-greeting" class="float-down" style="animation-delay: 0.4s;">測試版網站不穩定，有問題請到 <a href="https://github.com/Niugnep65535/lab.niugnep.idv.tw/issues">Issues</a></p>
 </div>
 
-<div class="float-up" id="home-content-contianer">
-  {{ range $home.socials }}
-    <a href="{{ .url }}" aria-label="{{ .name }}"><span class="social-icon" title="{{ .name }}" aria-hidden="true">{{ partial "svg.html" .icon }}</span></a>
+<div class="float-up" id="home-social-links">
+  {{ range $homeData.socials }}
+    <a href="{{ .url }}" aria-label="{{ .name }}"><span class="home-social-icon" title="{{ .name }}" aria-hidden="true">{{ partial "svg.html" .icon }}</span></a>
   {{ end }}
 </div>
 
 <hr class="float-up">
 
 <h2 style="text-align: center;" class="float-up">這裡是哪？</h2>
-<div class="bento-grid">
+<div class="home-bento-grid">
   {{ partial "bento-open.html" (dict "span" 6 "title" "這是哪裡？") }}
-    {{ range $home.site }}
+    {{ range $homeData.site }}
       <span>{{ . }}</span><br>
     {{ end }}
   {{ partial "bento-close.html "}}
 
   {{ partial "bento-open.html" (dict "span" 3 "title" "自我介紹") }}
-    {{ range $home.about }}
+    {{ range $homeData.about }}
       <span>{{ . }}</span><br>
     {{ end }}
     <a href="https://niugnep.idv.tw/about">關於我的更多內容 ↗</a>
@@ -39,7 +39,7 @@
   
   {{ partial "bento-open.html" (dict "span" 3 "title" "正在實做的新功能") }}
     <ul>
-      {{ range $home.progressing }}
+      {{ range $homeData.progressing }}
         <li>{{ . }}</li>
       {{ end }}
     </ul>
@@ -47,44 +47,44 @@
 </div>
 
 <h2 style="text-align: center;" class="float-up">全新文章</h2>
-<div class="posts-flex float-up">
-  {{ range $page := first 5 (where .Site.RegularPages "Section" "blog") }}
-    <a href="{{ $page.RelPermalink }}" class="bento-card post-card dont-observe">
-      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
-      <h3>{{ $page.Title }}</h3>
-      <p>{{ $page.Summary | plainify | truncate 60 }}</p>
+<div class="home-posts-flex float-up">
+  {{ range $postPage := first 5 (where .Site.RegularPages "Section" "blog") }}
+    <a href="{{ $postPage.RelPermalink }}" class="home-bento-card home-post-card dont-observe">
+      <time datetime="{{ $postPage.Date.Format "2006-01-02" }}">{{ $postPage.Date.Format "2006-01-02" }}</time>
+      <h3>{{ $postPage.Title }}</h3>
+      <p>{{ $postPage.Summary | plainify | truncate 60 }}</p>
     </a>
   {{ end }}
 </div>
 
 <h2 style="text-align: center;" class="float-up">專案</h2>
-<div class="project-grid">
-  {{ range $home.projects }}
-    <article class="bento-card project-card float-up">
+<div class="home-project-grid">
+  {{ range $homeData.projects }}
+    <article class="home-bento-card home-project-card float-up">
       <h3>{{ .name }}</h3>
       <p>{{ .desc }}</p>
-      <div class="project-tags">
+      <div class="home-project-tags">
         {{ range .tags }}
-          <span{{ if eq . "AI slop" }} class="slop-warning" title="你知道的太多了"{{ end }}>{{ . }}</span>
+          <span{{ if eq . "AI slop" }} class="home-slop-warning" title="你知道的太多了"{{ end }}>{{ . }}</span>
         {{ end }}
       </div>
-      <div class="project-footer">
-        <span class="license">
-          {{ range $i, $lic := .licenses }}
-            {{ if $i }}<span> / </span>{{ end }}
-            <a class="home-project-license" href="{{ $lic.url }}" {{ with $lic.title }}title="{{ . }}"{{ end }} target="_blank" rel="noopener">{{ $lic.name }}</a>
+      <div class="home-project-footer">
+        <span class="home-project-licenses">
+          {{ range $licenseIndex, $license := .licenses }}
+            {{ if $licenseIndex }}<span> / </span>{{ end }}
+            <a class="home-project-license" href="{{ $license.url }}" {{ with $license.title }}title="{{ . }}"{{ end }} target="_blank" rel="noopener">{{ $license.name }}</a>
           {{ end }}
         </span>
-        <a class="repo-link" href="{{ .url }}" target="_blank" rel="noopener">查看專案 ↗</a>
+        <a class="home-repo-link" href="{{ .url }}" target="_blank" rel="noopener">查看專案 ↗</a>
       </div>
     </article>
   {{ end }}
 </div>
 
 <h2 style="text-align: center;" class="float-up">成就</h2>
-<div class="achi-grid">
-  {{ range $home.achievements }}
-    <div class="float-up achi-card">
+<div class="home-achievement-grid">
+  {{ range $homeData.achievements }}
+    <div class="float-up home-achievement-card">
       <h3>{{ .title }}</h3>
       {{ with .note }}<span>{{ . }}</span> {{ end }}<time>{{ .year }}</time>
     </div>
@@ -96,7 +96,7 @@
 
 
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}" data-theme="catppuccin" data-color="latte">
   <head>
     {{ partial "head.html" . }}
   </head>

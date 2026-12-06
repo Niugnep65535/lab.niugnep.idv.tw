@@ -1,17 +1,2 @@
-@import url('https://fonts.googleapis.com/css2?family=Huninn:wght@300..700&display=swap');
-
-@import "components/vars.css";
-@import "components/base.css";
-@import "components/header.css";
-@import "components/footer.css";
-@import "components/blockquote.css";
-@import "components/anchor.css";
-@import "components/post-layout.css";
-@import "components/archives.css";
-@import "components/search.css";
-@import "components/code.css";
-@import "components/content.css";
+@import "components/catppuccin.css";
 @import "components/tailwind.css";
-@import "components/home.css";
-@import "components/comments.css";
-@import "components/marquee.css";

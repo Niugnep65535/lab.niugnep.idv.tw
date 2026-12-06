@@ -1,14 +1,13 @@
 <form id="theme-select-form">
   <label for="theme-select">主題：</label>
-  <select id="theme-select" aria-label="切換色彩主題">
-    <option value="system">按照裝置</option>
-    <option value="latte">拿鐵咖啡</option>
-    <option value="frappe">冰鎮咖啡</option>
-    <option value="macchiato">瑪奇朵咖啡</option>
-    <option value="mocha">摩卡咖啡</option>
+  <select id="theme-select" aria-label="切換主題">
+    <option value="system" data-theme="catppuccin" data-color="system">按照裝置（Latte／Mocha）</option>
+    <option value="latte" data-theme="catppuccin" data-color="latte">拿鐵咖啡</option>
+    <option value="frappe" data-theme="catppuccin" data-color="frappe">冰鎮咖啡</option>
+    <option value="macchiato" data-theme="catppuccin" data-color="macchiato">瑪奇朵咖啡</option>
+    <option value="mocha" data-theme="catppuccin" data-color="mocha">摩卡咖啡</option>
+    <option value="none" data-theme="none" data-color="none">停用主題</option>
   </select>
 </form>
-
-<!-- 幫我寫完這個主題邏輯 -->
 
 <p>© 2026 Niugnep Hsueh · 透過 CC BY 4.0 授權 · 基於 <a href="https://gohugo.io/">Hugo</a> 與自製主題</p>
