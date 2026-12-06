@@ -2,26 +2,45 @@
 (() => {
   const themeSelect = document.getElementById("theme-select");
   const root = document.documentElement;
-  const SELECTION_KEY = "niugnep-blog-theme-selection";
-  const LEGACY_THEME_KEY = "niugnep-blog-theme-name";
-  const LEGACY_COLOR_KEY = "niugnep-blog-theme";
+  const THEME_COOKIE = "page-theme";
+  const COLOR_COOKIE = "page-color";
+  const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
 
-  function getSavedSelection() {
+  function getCookie(name) {
+    const prefix = `${name}=`;
+    const cookie = document.cookie
+      .split(";")
+      .map((entry) => entry.trim())
+      .find((entry) => entry.startsWith(prefix));
+
+    return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
+  }
+
+  function setCookie(name, value) {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  }
+
+  function restoreTheme() {
     try {
-      const selection = localStorage.getItem(SELECTION_KEY);
-      if (selection) return selection;
+      const savedTheme = getCookie(THEME_COOKIE);
+      const savedColor = getCookie(COLOR_COOKIE);
+      const savedOption = Array.from(themeSelect.options).find(
+        (option) => option.dataset.theme === savedTheme && option.dataset.color === savedColor
+      );
 
-      const legacyColor = localStorage.getItem(LEGACY_COLOR_KEY);
-      if (legacyColor) return legacyColor;
+      if (savedOption) {
+        savedOption.selected = true;
+        return;
+      }
+    } catch {}
 
-      const legacyTheme = localStorage.getItem(LEGACY_THEME_KEY);
-      if (legacyTheme === "none") return "none";
-      if (legacyTheme === "catppuccin") return "system";
-    } catch {
-      // Keep the markup's default selection when storage is unavailable.
-    }
-    return themeSelect.value;
+    try {
+      const previousSelection = localStorage.getItem("niugnep-blog-theme-selection");
+      if (previousSelection) themeSelect.value = previousSelection;
+      if (themeSelect.selectedIndex < 0) themeSelect.selectedIndex = 0;
+    } catch {}
   }
 
   function applyTheme() {
@@ -36,19 +55,14 @@
 
     root.setAttribute("data-theme", theme);
     root.setAttribute("data-color", color);
+    setCookie(THEME_COOKIE, theme);
+    setCookie(COLOR_COOKIE, colorPreference);
   }
 
-  themeSelect.value = getSavedSelection();
-  if (themeSelect.selectedIndex < 0) themeSelect.selectedIndex = 0;
-
+  restoreTheme();
   applyTheme();
 
-  themeSelect.addEventListener("change", () => {
-    try {
-      localStorage.setItem(SELECTION_KEY, themeSelect.value);
-    } catch {}
-    applyTheme();
-  });
+  themeSelect.addEventListener("change", applyTheme);
 
   media.addEventListener("change", () => {
     if (themeSelect.selectedOptions[0].dataset.color === "system") {
