@@ -822,8 +822,7 @@
         linear-gradient(
             color-mix(in srgb, var(--base) 65%, transparent),
             color-mix(in srgb, var(--base) 100%, transparent)
-        ),
-        url("/img/lineage151.jpg");
+        );
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -859,8 +858,19 @@
     padding: 0;
 }
 
-:root[data-theme="simple"] .home-bento-grid{
-    max-width: 960px;
+:root[data-theme="simple"] #home-main h2, 
+:root[data-theme="simple"] #home-main #victim {
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
+:root[data-theme="simple"] .home-bento-grid,
+:root[data-theme="simple"] .home-posts-flex,
+:root[data-theme="simple"] .home-achievement-grid{
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
     margin: 2rem auto;
     padding: 0 1rem;
     display: grid;
@@ -962,9 +972,11 @@
     display: flex;
     gap: 1rem;
     overflow-x: auto;
-    margin: 1rem auto;
-    padding: 10px 0 12px 0;
-    max-width: 960px;
+    margin: 2rem auto;
+    padding: 10px 1rem 12px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
     
 }
 
@@ -1022,9 +1034,11 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    max-width: 110ch;
     margin: 2rem auto;
-    max-width: 960px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
+    padding: 0 1rem;
 }
 
 :root[data-theme="simple"] .home-project-card{
@@ -1152,7 +1166,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin: 2rem auto;
-    max-width: 960px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
+    padding: 0 1rem;
 }
 
 :root[data-theme="simple"] .home-achievement-card{
@@ -1243,6 +1260,7 @@
     :root[data-theme="simple"] .home-bento-grid, :root[data-theme="simple"] .home-project-grid, :root[data-theme="simple"] .home-achievement-grid{
         width: calc(100% - 2rem);
         max-width: 32rem;
+        box-sizing: border-box;
         margin: 1.25rem auto;
         padding: 0;
         grid-template-columns: minmax(0, 1fr);
@@ -1289,6 +1307,8 @@
     :root[data-theme="simple"] .home-posts-flex{
         width: calc(100% - 2rem);
         max-width: 32rem;
+        margin: 1.25rem auto;
+        box-sizing: border-box;
         gap: 0.75rem;
         padding: 0.5rem 0 0.75rem;
         scroll-snap-type: x mandatory;

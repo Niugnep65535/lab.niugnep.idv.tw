@@ -955,8 +955,17 @@
     padding: 0;
 }
 
+:root[data-theme="catppuccin"] #home-main h2, 
+:root[data-theme="catppuccin"] #home-main #victim {
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
 :root[data-theme="catppuccin"] .home-bento-grid{
-    max-width: 960px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
     margin: 2rem auto;
     padding: 0 1rem;
     display: grid;
@@ -1067,9 +1076,11 @@
     display: flex;
     gap: 1rem;
     overflow-x: auto;
-    margin: 1rem auto;
-    padding: 10px 0 12px 0;
-    max-width: 960px;
+    margin: 2rem auto;
+    padding: 10px 1rem 12px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
     scroll-behavior: smooth;
 }
 
@@ -1130,9 +1141,11 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
-    max-width: 110ch;
     margin: 2rem auto;
-    max-width: 960px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
+    padding: 0 1rem;
 }
 
 :root[data-theme="catppuccin"] .home-project-card{
@@ -1265,7 +1278,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin: 2rem auto;
-    max-width: 960px;
+    width: 100%;
+    max-width: 992px;
+    box-sizing: border-box;
+    padding: 0 1rem;
 }
 
 :root[data-theme="catppuccin"] .home-achievement-card{
@@ -1359,6 +1375,7 @@
     :root[data-theme="catppuccin"] .home-bento-grid, :root[data-theme="catppuccin"] .home-project-grid, :root[data-theme="catppuccin"] .home-achievement-grid{
         width: calc(100% - 2rem);
         max-width: 32rem;
+        box-sizing: border-box;
         margin: 1.25rem auto;
         padding: 0;
         grid-template-columns: minmax(0, 1fr);
@@ -1405,6 +1422,8 @@
     :root[data-theme="catppuccin"] .home-posts-flex{
         width: calc(100% - 2rem);
         max-width: 32rem;
+        margin: 1.25rem auto;
+        box-sizing: border-box;
         gap: 0.75rem;
         padding: 0.5rem 0 0.75rem;
         scroll-snap-type: x mandatory;

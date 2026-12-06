@@ -275,6 +275,13 @@
   width: 100%;
 }
 
+:root[data-theme="rain98"] #home-main h2, 
+:root[data-theme="rain98"] #home-main #victim {
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
 :root[data-theme="rain98"] #home-social-links {
   font-size: 2rem;
   text-align: center;

@@ -22,7 +22,7 @@
 
 <hr class="float-up">
 
-<h2 style="text-align: center;" class="float-up">這裡是哪？</h2>
+<h2 class="float-up">這裡是哪？</h2>
 <div class="home-bento-grid">
   {{ partial "bento-open.html" (dict "span" 6 "title" "這是哪裡？") }}
     {{ range $homeData.site }}
@@ -46,7 +46,7 @@
   {{ partial "bento-close.html "}}
 </div>
 
-<h2 style="text-align: center;" class="float-up">全新文章</h2>
+<h2 class="float-up">全新文章</h2>
 <div class="home-posts-flex float-up">
   {{ range $postPage := first 5 (where .Site.RegularPages "Section" "blog") }}
     <a href="{{ $postPage.RelPermalink }}" class="home-bento-card home-post-card dont-observe">
@@ -57,7 +57,7 @@
   {{ end }}
 </div>
 
-<h2 style="text-align: center;" class="float-up">專案</h2>
+<h2 class="float-up">專案</h2>
 <div class="home-project-grid">
   {{ range $homeData.projects }}
     <article class="home-bento-card home-project-card float-up">
@@ -81,7 +81,7 @@
   {{ end }}
 </div>
 
-<h2 style="text-align: center;" class="float-up">成就</h2>
+<h2 class="float-up">成就</h2>
 <div class="home-achievement-grid">
   {{ range $homeData.achievements }}
     <div class="float-up home-achievement-card">
@@ -91,14 +91,17 @@
   {{ end }}
 </div>
 
-<p style="text-align: center;" class="float-up"><del>別告訴<a href="https://samhacker.xyz"><del>糸紗奈姊姊</del></a>我抄她的</del></p>
+<p class="float-up" id="victim"><del>別告訴<a href="https://samhacker.xyz"><del>糸紗奈姊姊</del></a>我抄她的</del></p>
 {{ end }}
 
 
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}" data-theme="catppuccin" data-color="latte">
   <head>
-    {{ partial "head.html" . }}
+    <div id="header">
+      {{ partial "head.html" . }}
+    </div>
+    {{ partial "search.html" (dict "menuID" "main" "page" .) }}
   </head>
   <body>
     {{ partial "marquee.html" . }}
@@ -115,6 +118,5 @@
        {{ partial "footer.html" . }}
       </div>
     </footer>
-    {{ partial "search.html" (dict "menuID" "main" "page" .) }}
   </body>
 </html>
