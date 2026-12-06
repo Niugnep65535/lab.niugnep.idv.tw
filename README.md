@@ -1,5 +1,8 @@
-# niugnep.idv.tw
-我有個完整的家啦！
+# lab.niugnep.idv.tw
+「Niugnep 的小窩」測試版，會放些實驗性內容
+
+## 新功能列表
+* 還沒實做任何新功能awa
 
 ## Before Emailing
 I hate the marketing plans. They aren't needed for a personal blog.
