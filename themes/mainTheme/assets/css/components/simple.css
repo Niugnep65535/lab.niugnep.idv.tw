@@ -28,18 +28,18 @@
     --subtext1: #333;
     --subtext0: #666;
 
-    --overlay2: #ccc;
-    --overlay1: #ddd;
-    --overlay0: #eee;
+    --overlay2: #ddd;
+    --overlay1: #bbb;
+    --overlay0: #999;
     --secondary-text: var(--overlay0);
 
-    --surface2: #ccc;
-    --surface1: #ddd;
-    --surface0: #eee;
+    --surface2: #ddd;
+    --surface1: #bbb;
+    --surface0: #999;
 
     --base: #fff;
-    --mantle: #eee;
-    --crust: #ddd;
+    --mantle: #ddd;
+    --crust: #bbb;
 }
 /* ☕ Mocha */
 :root[data-theme="simple"][data-color="dark"]{
@@ -64,18 +64,18 @@
     --subtext1: #eee;
     --subtext0: #ddd;
 
-    --overlay2: #333;
-    --overlay1: #222;
-    --overlay0: #111;
+    --overlay2: #666;
+    --overlay1: #444;
+    --overlay0: #222;
     --secondary-text: var(--subtext0);
 
-    --surface2: #333;
-    --surface1: #222;
-    --surface0: #111;
+    --surface2: #666;
+    --surface1: #444;
+    --surface0: #222;
 
     --base: #000;
-    --mantle: #111;
-    --crust: #222;
+    --mantle: #222;
+    --crust: #444;
 }
 
 :root[data-theme="simple"]{
