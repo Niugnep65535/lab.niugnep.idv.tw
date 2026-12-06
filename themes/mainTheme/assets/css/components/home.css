@@ -118,18 +118,12 @@
 .skill-icon {
     width: 100%;
     height: 100%;
-    background-color: currentColor;
-    -webkit-mask: var(--icon-url) center / contain no-repeat;
-    mask: var(--icon-url) center / contain no-repeat;
 }
 
 .inline-icon {
     width: 1em;
     height: 1em;
     display: inline-block;
-    background-color: currentColor;
-    -webkit-mask: var(--icon-url) center / contain no-repeat;
-    mask: var(--icon-url) center / contain no-repeat;
     vertical-align: -0.15em;
 }
 
@@ -137,10 +131,21 @@
     width: 1em;
     height: 1em;
     display: inline-block;
-    background-color: currentColor;
-    -webkit-mask: var(--icon-url) center / contain no-repeat;
-    mask: var(--icon-url) center / contain no-repeat;
     vertical-align: middle;
+}
+
+.skill-icon svg,
+.inline-icon svg,
+.social-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.skill-icon svg path,
+.inline-icon svg path,
+.social-icon svg path {
+    fill: currentColor;
 }
 
 .skill-item:hover {
