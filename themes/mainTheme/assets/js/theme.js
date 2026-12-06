@@ -31,7 +31,7 @@
     let color = colorPreference;
 
     if (colorPreference === "system") {
-      color = media.matches ? "mocha" : "latte";
+      color = media.matches ? "dark" : "light";
     }
 
     root.setAttribute("data-theme", theme);

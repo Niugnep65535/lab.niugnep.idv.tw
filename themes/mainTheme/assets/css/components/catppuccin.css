@@ -1698,30 +1698,3 @@
     transition-duration: 0.01ms;
   }
 }
-
-/* ===== marquee ===== */
-:root[data-theme="catppuccin"] .seamless-marquee{
-    width: 100%;
-    overflow: hidden;
-    padding: 5px 0;
-    font-size: 0.95rem;
-}
-:root[data-theme="catppuccin"] .marquee-track{
-    display: flex;
-    width: max-content;
-    animation: seamless-scroll var(--duration, 15s) linear infinite;
-}
-:root[data-theme="catppuccin"] .seamless-marquee:hover .marquee-track{
-    animation-play-state: paused;
-}
-:root[data-theme="catppuccin"] .marquee-content{
-    display: flex;
-}
-
-:root[data-theme="catppuccin"] }
-
-/* Animation definition used by the scoped marquee styles above. */
-@keyframes seamless-scroll{
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
