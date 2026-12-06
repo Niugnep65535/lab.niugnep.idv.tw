@@ -48,7 +48,7 @@
     const WORKER_URL = 'https://comments-be.niugnep87.workers.dev';
 
     const widget = document.getElementById('guestbook-widget');
-    const slug = widget.dataset.slug || window.location.pathname || 'home';
+    const slug = "lab" + (widget.dataset.slug || window.location.pathname || 'home');
 
     const listEl = document.getElementById('gb-list');
     const submitBtn = document.getElementById('gb-submit');
@@ -76,7 +76,7 @@
       const rawHtml = marked.parse(rawText);
       const cleanHtml = DOMPurify.sanitize(rawHtml, {
         // 禁止圖片、內嵌框架與表單，避免版面被惡意撐爆
-        FORBID_TAGS: ['img', 'iframe', 'object', 'embed', 'form', 'input', 'style'],
+        FORBID_TAGS: ['iframe', 'object', 'embed', 'form', 'input', 'style'],
         FORBID_ATTR: ['style', 'onerror', 'onload']
       });
 
