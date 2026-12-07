@@ -376,10 +376,12 @@
   font-size: 1rem;
 }
 
-:root[data-theme="catppuccin"] .search{
+:root[data-theme="catppuccin"] .search {
   margin-right: 1rem;
   font-size: 1.65rem;
 }
+
+:root[data-theme="catppuccin"] #theme-select-button {margin-right: 1rem;}
 
 :root[data-theme="catppuccin"] button{
   z-index: 1000;
@@ -452,11 +454,16 @@
 }
 
 :root[data-theme="catppuccin"] #theme-select-form{
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem;
   margin-bottom: 0.5rem;
+}
+
+:root[data-theme="catppuccin"] #theme-select{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 :root[data-theme="catppuccin"] #theme-select{
@@ -484,6 +491,15 @@
 :root[data-theme="catppuccin"] #theme-select option{
   background-color: var(--section-bg);
   color: var(--text-color);
+}
+
+:root[data-theme="catppuccin"] #theme-select-form #theme-select{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 :root[data-theme="catppuccin"] label[for="theme-select"]{

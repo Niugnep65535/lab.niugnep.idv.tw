@@ -9,37 +9,37 @@
 :root[data-theme="simple"][data-color="light"]{
     color-scheme: light;
 
-    --rosewater: #ffab99;
-    --flamingo: #ff7b7b;
+    --rosewater: #dc8a78;
+    --flamingo: #dd7878;
     --pink: #ea76cb;
-    --mauve: #ae70ff;
-    --red: #ff0037;
+    --mauve: #8839ef;
+    --red: #d20f39;
     --maroon: #e64553;
     --peach: #fe640b;
-    --yellow: #ccc649;
-    --green: #3efa13;
-    --teal: #16c7d1;
-    --sky: #00b7ff;
-    --sapphire: #0898b2;
-    --blue: #0055ff;
-    --lavender: #8194ff;
+    --yellow: #df8e1d;
+    --green: #40a02b;
+    --teal: #179299;
+    --sky: #04a5e5;
+    --sapphire: #209fb5;
+    --blue: #1e66f5;
+    --lavender: #7287fd;
 
-    --text: #000;
-    --subtext1: #333;
-    --subtext0: #666;
+    --text: #4c4f69;
+    --subtext1: #5c5f77;
+    --subtext0: #6c6f85;
 
-    --overlay2: #ddd;
-    --overlay1: #bbb;
-    --overlay0: #999;
+    --overlay2: #7c7f93;
+    --overlay1: #8c8fa1;
+    --overlay0: #9ca0b0;
     --secondary-text: var(--overlay0);
 
-    --surface2: #ddd;
-    --surface1: #bbb;
-    --surface0: #999;
+    --surface2: #acb0be;
+    --surface1: #bcc0cc;
+    --surface0: #ccd0da;
 
-    --base: #fff;
-    --mantle: #ddd;
-    --crust: #bbb;
+    --base: #eff1f5;
+    --mantle: #e6e9ef;
+    --crust: #dce0e8;
 }
 /* ☕ Mocha */
 :root[data-theme="simple"][data-color="dark"]{
@@ -280,7 +280,8 @@
   font-size: 1rem;
 }
 
-:root[data-theme="simple"] .search{
+:root[data-theme="simple"] .search,
+:root[data-theme="simple"] #theme-select-button{
   margin-right: 1rem;
   font-size: 1.65rem;
 }
@@ -325,12 +326,6 @@
   :root[data-theme="simple"] #header nav li{
     margin-right: auto;
   }
-
-  
-  
-  
-  
-  
 }
 
 /* ===== footer ===== */
@@ -356,11 +351,24 @@
 }
 
 :root[data-theme="simple"] #theme-select-form{
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem;
   margin-bottom: 0.5rem;
+}
+
+:root[data-theme="simple"] #theme-select-button{
+  position: relative;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:root[data-theme="simple"] #theme-select{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 :root[data-theme="simple"] #theme-select{
@@ -388,6 +396,15 @@
 :root[data-theme="simple"] #theme-select option{
   background-color: var(--section-bg);
   color: var(--text-color);
+}
+
+:root[data-theme="simple"] #theme-select-form #theme-select{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 :root[data-theme="simple"] label[for="theme-select"]{

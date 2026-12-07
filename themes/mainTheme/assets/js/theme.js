@@ -1,6 +1,7 @@
 
 (() => {
   const themeSelect = document.getElementById("theme-select");
+  const themeSelectButton = document.getElementById("theme-select-button");
   const root = document.documentElement;
   const THEME_COOKIE = "page-theme";
   const COLOR_COOKIE = "page-color";
@@ -43,11 +44,35 @@
     } catch {}
   }
 
+  function syncSelectFromData() {
+    const { theme, color } = document.documentElement.dataset;
+
+    // 尋找 data-theme 和 data-color 都符合的 <option>
+    const matchedOption = Array.from(themeSelect.options).find(
+      (opt) => opt.dataset.theme === theme && opt.dataset.color === color
+    );
+
+    if (matchedOption) {
+      matchedOption.selected = true;
+    }
+  }
+
+  function syncThemeButtonEmoji() {
+    const emoji = themeSelect.selectedOptions[0]?.dataset.emoji;
+    if (emoji) themeSelectButton.textContent = emoji;
+  }
+
   function applyTheme() {
     const selectedOption = themeSelect.selectedOptions[0];
+    syncThemeButtonEmoji();
     const theme = selectedOption.dataset.theme;
     const colorPreference = selectedOption.dataset.color;
     let color = colorPreference;
+    if (color == "motor") {
+      syncSelectFromData();
+      window.location.href = "https://lami.lemigame.com/zh-TW";
+      return;
+    }
 
     if (colorPreference === "system") {
       color = media.matches ? "dark" : "light";
@@ -63,6 +88,18 @@
   applyTheme();
 
   themeSelect.addEventListener("change", applyTheme);
+
+  themeSelectButton.addEventListener("click", () => {
+    if (typeof themeSelect.showPicker === "function") {
+      try {
+        themeSelect.showPicker();
+        return;
+      } catch {}
+    }
+
+    themeSelect.focus();
+    themeSelect.click();
+  });
 
   media.addEventListener("change", () => {
     if (themeSelect.selectedOptions[0].dataset.color === "system") {

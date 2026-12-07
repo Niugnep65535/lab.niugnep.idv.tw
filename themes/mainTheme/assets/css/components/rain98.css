@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=VT323&display=swap");
 
+/* 主題由 Gemini 製作，致敬遊戲《Rain98》（大概吧） */
 /* ===== vars: Rain98 / 1998 Shibuya Rainy Lo-Fi Theme ===== */
 :root[data-theme="rain98"] {
   color-scheme: dark;
@@ -125,16 +126,8 @@
 
 :root[data-theme="rain98"] hr {
   margin: 2.5rem 0;
-  border: none;
+  border-bottom: 1px solid var(--secondary-text-color);;
   text-align: center;
-}
-
-:root[data-theme="rain98"] hr::after {
-  content: "─── LET'S DESTROY THAT FUTURE, TOGETHER ───";
-  font-family: var(--code-font-family);
-  font-size: 1.05rem;
-  color: var(--secondary-text-color);
-  letter-spacing: 0.12rem;
 }
 
 /* ===== header ===== */
@@ -210,6 +203,8 @@
   margin-right: 1rem;
   font-size: 1.5rem;
 }
+:root[data-theme="rain98"] #theme-select-button {margin-right: 1rem;}
+
 
 :root[data-theme="rain98"] button {
   z-index: 1000;
@@ -217,6 +212,40 @@
   background: none;
   color: var(--chrome-fg);
   cursor: pointer;
+}
+
+@media (max-width: 770px) {
+  :root[data-theme="rain98"] .menu-toggle{
+    display: block;
+    margin-right: 2rem;
+  }
+
+  :root[data-theme="rain98"] #header nav{
+    position: fixed;
+    z-index: 999;
+    display: flex;
+    inset: 0;
+    margin-right: auto;
+    background-color: var(--chrome-bg);
+    opacity: 0;
+    pointer-events: none;
+    
+  }
+
+  :root[data-theme="rain98"] #header nav.is-open{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  :root[data-theme="rain98"] #header nav ul{
+    flex-direction: column;
+    gap: 1.75rem;
+    font-size: 1.25rem;
+  }
+
+  :root[data-theme="rain98"] #header nav li{
+    margin-right: auto;
+  }
 }
 
 /* ===== home banner & bento ===== */
@@ -579,6 +608,19 @@
   color: var(--r98-cyan);
   padding: 0.2rem 1.5rem 0.2rem 0.5rem;
   font-family: var(--code-font-family);
+}
+
+:root[data-theme="rain98"] #theme-select-form{
+  margin-bottom: 0.5rem;
+}
+
+:root[data-theme="rain98"] #theme-select{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ===== mobile ===== */
