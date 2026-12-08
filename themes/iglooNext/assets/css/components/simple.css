@@ -4,7 +4,8 @@
     "Noto Sans TC",
     "Microsoft JhengHei", 
     sans-serif;
-  --section-bg-color: #ddd;
+  --hf-bg-color: #ddd;
+  --section-bg-color: #eee;
   --text-color: #000;
   --red: #e00;
   --yellow: #ee0;
@@ -87,7 +88,7 @@ pre {
 
 /* === 頁首與頁尾樣式 === */
 #site-header {
-  background-color: var(--section-bg-color);
+  background-color: var(--hf-bg-color);
   padding: 0.5rem;
 }
 #site-header {
@@ -110,7 +111,7 @@ pre {
   margin-bottom: 0;
 }
 #site-footer {
-  background-color: var(--section-bg-color);
+  background-color: var(--hf-bg-color);
   padding: 0.5rem;
 }
 
@@ -124,5 +125,17 @@ pre {
 
 /* === 部落格文章串與文章 === */
 .blog-section {
-  
+  padding: 0.5rem;
+  background-color: var(--section-bg-color);
+  margin-bottom: 0.5rem;
+}
+.tags-ul {
+  list-style-type: none;
+  display: flex;
+  gap: 0.5rem;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.toc {
+  margin-top: 1rem;
 }
