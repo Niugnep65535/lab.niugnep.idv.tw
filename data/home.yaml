@@ -3,14 +3,6 @@ about:
   - 現年 14 歲，出生於 2012 年。會點程式，開源愛好者，INFP-T。
   - 喜歡寫點莫名其妙的東西，所以我的 GitHub 非常亂。
 
-site:
-  - 這是 Niugnep 用來測試不成熟功能的地方，
-  - 成熟且沒有遭受負面評價的項目將被整合至主站點「Niugnep 的小窩」。
-  - 因此本站可能隨時有 bug。
-
-progressing:
-  - 更多主題！
-
 socials:
   - name: Email
     url: mailto:penguin@niugnep.idv.tw
@@ -21,6 +13,9 @@ socials:
   - name: Bluesky
     url: https://bsky.app/profile/niugnep.idv.tw
     icon: bluesky.svg
+  - name: X
+    url: https://x.com/niugnep87
+    icon: x.svg
   - name: GitHub
     url: https://github.com/Niugnep65535
     icon: github.svg

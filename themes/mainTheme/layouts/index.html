@@ -4,15 +4,26 @@
 <div id="home-banner">
   <div id="home-slogan">
     <noscript>
-      <span class="home-noscript-tag float-down">
-        <span class="home-inline-icon" aria-hidden="true">{{ partial "svg.html" "warning.svg" }}</span> 你的瀏覽器未開啟 JavaScript，部分特效可能不可用（是個勇士）
+      <span class="noscript-tag float-down">
+        <span class="inline-icon" aria-hidden="true">{{ partial "svg.html" "warning.svg" }}</span> 你的瀏覽器未開啟 JavaScript，部分特效可能不可用（是個勇士）
       </span>
     </noscript>
-    <h1 class="float-down">「那樣的未來，不如將其毀滅吧</h1>
-    <h1 class="float-down" style="animation-delay: 0.2s">——和我一起。」</h1>
+    <h1 class="float-down">「人生路上難免迷茫，</h1>
+    <h1 class="float-down" style="animation-delay: 0.2s;">盡力做好自己就好。」</h1>
   </div>
-  <p id="home-greeting" class="float-down" style="animation-delay: 0.4s;">測試版網站不穩定，有問題請到 <a href="https://github.com/Niugnep65535/lab.niugnep.idv.tw/issues">Issues</a></p>
+  <p id="home-greeting" class="float-down" style="animation-delay: 0.4s;">記得好好照顧自己喔！</p>
 </div>
+
+<script>
+  const now = new Date().getHours();
+  const greeting = document.getElementById("home-greeting");
+  greeting.textContent =
+    now < 6 || now > 22 ? "夜已深，記得早點睡喔！" :
+    now < 12 ? "早安，記得吃早餐喔！" :
+    now < 17 ? "午安，記得吃午餐喔！" :
+    now < 21 ? "晚安，記得吃晚餐喔！" :
+    "辛苦了，早點休息吧！";
+</script>
 
 <div class="float-up" id="home-social-links">
   {{ range $homeData.socials }}
@@ -22,28 +33,37 @@
 
 <hr class="float-up">
 
-<h2 class="float-up">這裡是哪？</h2>
+<h2 style="text-align: center;" class="float-up">我是誰？</h2>
 <div class="home-bento-grid">
-  {{ partial "bento-open.html" (dict "span" 6 "title" "這是哪裡？") }}
-    {{ range $homeData.site }}
-      <span>{{ . }}</span><br>
-    {{ end }}
-  {{ partial "bento-close.html "}}
+  {{ partial "bento-open.html" (dict "span" 4 "title" "自我介紹") }}
+  {{ range $homeData.about }}
+    <span>{{ . }}</span><br>
+  {{ end }}
+  <a href="/about">關於我的更多內容 ↗</a>
+  {{ partial "bento-close.html" }}
 
-  {{ partial "bento-open.html" (dict "span" 3 "title" "自我介紹") }}
-    {{ range $homeData.about }}
-      <span>{{ . }}</span><br>
-    {{ end }}
-    <a href="https://niugnep.idv.tw/about">關於我的更多內容 ↗</a>
-  {{ partial "bento-close.html "}}
-  
-  {{ partial "bento-open.html" (dict "span" 3 "title" "正在實做的新功能") }}
-    <ul>
-      {{ range $homeData.progressing }}
-        <li>{{ . }}</li>
+  {{ partial "bento-open.html" (dict "span" 2 "title" "學校") }}
+    <img src="/img/filtered.jpg" />
+  {{ partial "bento-close.html" }}
+
+  {{ partial "bento-open.html" (dict "span" 3 "title" "能力列表") }}
+    <div id="home-skills" class="home-skills-grid">
+      {{ range $homeData.skills }}
+        <span class="home-skill-item" title="{{ .name }}"><span class="home-skill-icon" role="img" aria-label="{{ .name }}">{{ partial "svg.html" .icon }}</span></span>
       {{ end }}
-    </ul>
-  {{ partial "bento-close.html "}}
+    </div>
+  {{ partial "bento-close.html" }}
+  
+  {{ partial "bento-open.html" (dict "span" 3 "title" "最近喜歡的音樂") }}
+    <div class="home-music-preview" style="text-align: center; gap: 0; display: flex; margin: 0 auto">
+      <img src="{{ $homeData.music.cover }}" width="40%"/>
+      <div style="margin-left: 1rem; text-align: left;">
+        <h4 style="font-size: 1.25rem; margin: 0;"><a href="{{ $homeData.music.url }}">{{ $homeData.music.title }}</a></h4>
+        <span style="font-size: 0.75rem; margin: 0;">{{ $homeData.music.artist }}</span><br>
+        <progress value={{ math.Min 60 $homeData.music.len }} max={{ $homeData.music.len }} id="file"></progress>
+      </div>
+    </div>
+  {{ partial "bento-close.html" }}
 </div>
 
 <h2 class="float-up">全新文章</h2>
@@ -101,7 +121,6 @@
     <div id="header">
       {{ partial "head.html" . }}
     </div>
-    {{ partial "search.html" (dict "menuID" "main" "page" .) }}
   </head>
   <body>
     {{ partial "marquee.html" . }}
@@ -110,6 +129,7 @@
         {{ partial "header.html" . }}
       </div>
     </header>
+    {{ partial "search.html" (dict "menuID" "main" "page" .) }}
     <main id="home-main">
       {{ block "main" . }}{{ end }}
     </main>

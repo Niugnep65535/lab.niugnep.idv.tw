@@ -45,7 +45,7 @@
 
     const widget = document.getElementById('guestbook-widget');
     widget.hidden = false;
-    const slug = "lab" + (widget.dataset.slug || window.location.pathname || 'home');
+    const slug = (widget.dataset.slug || window.location.pathname || 'home');
 
     const listEl = document.getElementById('gb-list');
     const submitBtn = document.getElementById('gb-submit');
@@ -283,8 +283,12 @@
   };
 
   function syncGiscusTheme() {
-    const currentColor = document.documentElement.dataset.color || 'latte';
-    const giscusTheme = giscusThemeMap[currentColor] || 'catppuccin_latte';
+    const { theme, color } = document.documentElement.dataset;
+    const giscusTheme = theme === 'rain98' || (theme === 'simple' && color === 'dark')
+      ? 'dark'
+      : theme === 'simple' && color === 'light'
+        ? 'light'
+        : giscusThemeMap[color] || 'catppuccin_latte';
     const iframe = document.querySelector('iframe.giscus-frame');
 
     if (!iframe) return;

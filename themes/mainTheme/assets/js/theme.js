@@ -68,14 +68,17 @@
     const theme = selectedOption.dataset.theme;
     const colorPreference = selectedOption.dataset.color;
     let color = colorPreference;
-    if (color == "motor") {
-      syncSelectFromData();
-      window.location.href = "https://lami.lemigame.com/zh-TW";
-      return;
+    switch (color) {
+      case "motor":
+        syncSelectFromData();
+        window.location.href = "https://lami.lemigame.com/zh-TW";
+        return;
+      default:
+        break;
     }
 
     if (colorPreference === "system") {
-      color = media.matches ? "dark" : "light";
+      color = media.matches ? "mocha" : "latte";
     }
 
     root.setAttribute("data-theme", theme);
