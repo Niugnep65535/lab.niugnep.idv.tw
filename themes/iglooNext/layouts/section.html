@@ -1,10 +1,11 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  <ul class="archive-ul">
   {{ range .Pages }}
-    <section>
-      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-      {{ .Summary }}
-    </section>
-  {{ end }}
+    <li>
+      <code>{{ .Date | time.Format "2006-01-02" }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></code>
+    </li>
+    {{ end }}
+  </ul>
 {{ end }}
