@@ -5,7 +5,7 @@ tags: ["Linux"]
 draft: false
 ---
 
- > [!CAUTION]  
+ > [!CAUTION]
  > 我在寫這篇文章的時候情緒很難平復！
 
 我很少生氣到敲桌子喔！  

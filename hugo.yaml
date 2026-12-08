@@ -3,7 +3,7 @@ baseurl: "https://niugnep.idv.tw/"
 locale: "zh-Hant"
 defaultContentLanguage: "zh-tw"
 title: "Niugnep 的小窩"
-theme: "mainTheme"
+theme: "iglooNext"
 
 # import hextra as module
 #module:
