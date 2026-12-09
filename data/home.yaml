@@ -43,7 +43,7 @@ skills:
   - { name: Git, icon: "nf-dev-git" }
   - { name: GitHub, icon: "nf-dev-github" }
   - { name: Bash, icon: "nf-dev-bash" }
-  - { name: Linux, icon: "nf-linux-linux" }
+  - { name: Linux, icon: "nf-dev-linux" }
   - { name: Hugo, icon: "nf-dev-hugo" }
   - { name: Kotlin, icon: "nf-dev-kotlin" }
   - { name: Docker, icon: "nf-dev-docker" }

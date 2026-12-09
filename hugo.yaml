@@ -60,37 +60,18 @@ pagination:
   path: blog
   
 params:
-  navbar:
-    displayTitle: true
-    displayLogo: false
-
-  footer:
-    displayCopyright: true
-    displayPoweredBy: false
-
-  editURL:
-    enable: true
-    base: "https://github.com/Niugnep65535/blog/blob/main/content"
-      
-  favicon:
-    png: /img/favicon.png
-    
-  comments:
-    enable: true
-    type: giscus
-
-    giscus:
-      repo: Niugnep65535/blog-comments
-      repoId: R_kgDORI815g
-      category: Announcements
-      categoryId: DIC_kwDORI815s4C82_p
-      mapping: pathname
-  
   marqueeSpeed: 80
   marqueeItems:
     - Google 正在改變人們安裝軟體的方式，阻止他們是***所有人***的責任。詳情見 [keepandroidopen.org](https://keepandroidopen.org)
     - 十二月的 [BlogBlog 同樂會](https://blogblog.club/party)：「[人際關係與頻率](https://blog.nudoragon.com/post/336/blogblog-party-relationship)」熱烈進行中！
     - 恭喜[龍女](https://blog.nudoragon.com/post/473)，[錄取了碩班](https://blog.nudoragon.com/post/473)！
+
+  colorThemes:
+  - name: 開發中
+    desc: 一個開發時使用的主題
+    theme: simple
+    color: beta
+    emoji: 🏗️
 
 hasCJKLanguage: true
 imaging:
