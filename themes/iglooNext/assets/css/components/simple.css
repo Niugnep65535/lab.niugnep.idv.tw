@@ -8,6 +8,7 @@
   --bg-color: #fff;
   --section-bg-color: #eee;
   --text-color: #000;
+  --sec-text-color: #555;
   --red: #e00;
   --yellow: #ee0;
   --green: #0e0;
@@ -86,6 +87,11 @@ blockquote {
   border-color: var(--blue);
   color: var(--blue);
 }
+/* .hints */
+.hints {
+  font-size: 0.7rem;
+  color: var(--sec-text-color);
+}
 
 /* === 頁首與頁尾樣式 === */
 #site-header {
@@ -157,6 +163,14 @@ body:has(.toc) #site-main .post-content {
   grid-column: 1;
   grid-row: 2;
 }
+body:has(.toc) #site-main .post-nav {
+  grid-column: 1;
+  grid-row: 3;
+}
+body:has(.toc) #site-main #comments-block {
+  grid-column: 1;
+  grid-row: 4;
+}
 
 body:has(.toc) #site-main .toc {
   grid-column: 2;
@@ -166,9 +180,14 @@ body:has(.toc) #site-main .toc {
   padding: 0.5ch;
   background-color: var(--section-bg-color);
   margin-top: 1rem;
+  margin-left: 0.5rem;
 }
 .post-nav {
   display: flex;
+}
+.post-nav * {
+  display: flex;
+  flex-direction: column
 }
 .post-nav-next {
   margin-left: auto;
@@ -177,6 +196,29 @@ body:has(.toc) #site-main .toc {
   body:has(.toc) #site-main {
     display: block;
   }
+}
+/* === 留言板 === */
+#comments-block {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background-color: var(--section-bg-color);
+  width: auto;
+}
+#comments-form {
+  display: flex;
+  flex-direction: column;
+}
+#comments-content {
+  height: 10rem;
+}
+.comment-blocks, .reply-blocks {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border: 1px solid var(--text-color);
+  width: auto;
+}
+.comment-headers * {
+  margin-right: 0.5rem;
 }
 
 /* === 搜尋功能 === */

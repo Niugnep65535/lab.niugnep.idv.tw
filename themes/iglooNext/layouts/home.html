@@ -1,3 +1,23 @@
 {{ define "main" }}
-  {{ .Content }}
+
+{{ partial "home/banner.html" . }}
+{{ partial "home/socials.html" . }}
+
+<hr>
+
+<h2 style="text-align: center;">我是誰？</h2>
+<div class="home-bento-grid">
+  {{ partial "home/about.html" . }}
+  {{ partial "home/skills.html" . }}
+  {{ partial "home/music.html" . }}
+</div>
+
+<h2>全新文章</h2>
+{{ partial "home/posts.html" . }}
+
+<h2>專案</h2>
+{{ partial "home/projects.html" . }}
+
+<h2>成就</h2>
+{{ partial "home/achievements.html" . }}
 {{ end }}

@@ -1,0 +1,7 @@
+<div id="home-social-links">
+  {{ range hugo.Data.home.socials }}
+    <a href="{{ .url }}" aria-label="{{ .name }}">
+      <i class="nf {{ .icon }}" aria-hidden="true"></i>
+    </a>
+  {{ end }}
+</div>

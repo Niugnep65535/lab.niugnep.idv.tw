@@ -1,3 +1,4 @@
+
 about:
   - 各位好，這裡是 Niugnep。
   - 現年 14 歲，出生於 2012 年。會點程式，開源愛好者，INFP-T。
@@ -6,25 +7,25 @@ about:
 socials:
   - name: Email
     url: mailto:penguin@niugnep.idv.tw
-    icon: email.svg
+    icon: "nf-fa-envelope"
   - name: YouTube
     url: https://youtube.com/@StupidestJack
-    icon: youtube.svg
+    icon: "nf-fa-youtube"
   - name: Bluesky
     url: https://bsky.app/profile/niugnep.idv.tw
-    icon: bluesky.svg
+    icon: "nf-fae-butterfly"
   - name: X
     url: https://x.com/niugnep87
-    icon: x.svg
+    icon: "nf-cod-twitter"
   - name: GitHub
     url: https://github.com/Niugnep65535
-    icon: github.svg
+    icon: "nf-fa-github"
   - name: Codeberg
     url: https://codeberg.org/niugnep87
-    icon: codeberg.svg
+    icon: "nf-linux-codeberg"
   - name: RSS
     url: /index.xml
-    icon: rss.svg
+    icon: "nf-fa-rss"
 
 # One more doOoOoOoOoOoOose!
 music:
@@ -35,21 +36,21 @@ music:
   len: 206
 
 skills:
-  - { name: HTML, icon: html5.svg }
-  - { name: CSS, icon: css3.svg }
-  - { name: JavaScript, icon: javascript.svg }
-  - { name: jQuery, icon: jquery.svg }
-  - { name: Git, icon: git.svg }
-  - { name: GitHub, icon: github.svg }
-  - { name: Bash, icon: bash.svg }
-  - { name: Linux, icon: linux.svg }
-  - { name: Hugo, icon: hugo.svg }
-  - { name: Kotlin, icon: kotlin.svg }
-  - { name: Docker, icon: docker.svg }
-  - { name: C#, icon: csharp.svg }
-  - { name: C, icon: c.svg }
-  - { name: .NET, icon: dotnet.svg }
-  - { name: Python, icon: python.svg }
+  - { name: HTML, icon: "nf-dev-html5" }
+  - { name: CSS, icon: "nf-dev-css3" }
+  - { name: JavaScript, icon: "nf-dev-javascript" }
+  - { name: jQuery, icon: "nf-dev-jquery" }
+  - { name: Git, icon: "nf-dev-git" }
+  - { name: GitHub, icon: "nf-dev-github" }
+  - { name: Bash, icon: "nf-dev-bash" }
+  - { name: Linux, icon: "nf-linux-linux" }
+  - { name: Hugo, icon: "nf-dev-hugo" }
+  - { name: Kotlin, icon: "nf-dev-kotlin" }
+  - { name: Docker, icon: "nf-dev-docker" }
+  - { name: C#, icon: "nf-dev-csharp" }
+  - { name: C, icon: "nf-dev-c" }
+  - { name: .NET, icon: "nf-dev-dotnetcore" }
+  - { name: Python, icon: "nf-dev-python" }
 
 projects:
   - name: mirai-cursors

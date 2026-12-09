@@ -1,0 +1,23 @@
+<div id="home-banner">
+  <div id="home-slogan">
+    <noscript>
+      <span class="noscript-tag float-down">
+        <i class="nf nf-fa-warning inline-icon" aria-hidden="true"></i> 你的瀏覽器未開啟 JavaScript，部分特效可能不可用（是個勇士）
+      </span>
+    </noscript>
+    <h1 class="float-down">「人生路上難免迷茫，</h1>
+    <h1 class="float-down" style="animation-delay: 0.2s;">盡力做好自己就好。」</h1>
+  </div>
+  <p id="home-greeting" class="float-down" style="animation-delay: 0.4s;">記得好好照顧自己喔！</p>
+</div>
+
+<script>
+  const now = new Date().getHours();
+  const greeting = document.getElementById("home-greeting");
+  greeting.textContent =
+    now < 6 || now > 22 ? "夜已深，記得早點睡喔！" :
+    now < 12 ? "早安，記得吃早餐喔！" :
+    now < 17 ? "午安，記得吃午餐喔！" :
+    now < 21 ? "晚安，記得吃晚餐喔！" :
+    "辛苦了，早點休息吧！";
+</script>

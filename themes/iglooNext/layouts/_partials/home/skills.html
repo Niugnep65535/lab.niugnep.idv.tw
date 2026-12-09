@@ -1,0 +1,10 @@
+{{ $homeData := hugo.Data.home }}
+{{ partial "bento-open.html" (dict "span" 3 "title" "能力列表") }}
+  <div id="home-skills" class="home-skills-grid">
+    {{ range $homeData.skills }}
+      <span class="home-skill-item" title="{{ .name }}" aria-label="{{ .name }}">
+        <i class="nf {{ .icon }} home-skill-icon" aria-hidden="true"></i>
+      </span>
+    {{ end }}
+  </div>
+{{ partial "bento-close.html" }}

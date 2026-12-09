@@ -1,0 +1,11 @@
+{{ $homeData := hugo.Data.home }}
+{{ partial "bento-open.html" (dict "span" 4 "title" "自我介紹") }}
+  {{ range $homeData.about }}
+    <span>{{ . }}</span><br>
+  {{ end }}
+  <a href="/about">關於我的更多內容 ↗</a>
+{{ partial "bento-close.html" }}
+
+{{ partial "bento-open.html" (dict "span" 2 "title" "學校") }}
+  <img src="/img/filtered.jpg" alt="學校" />
+{{ partial "bento-close.html" }}
