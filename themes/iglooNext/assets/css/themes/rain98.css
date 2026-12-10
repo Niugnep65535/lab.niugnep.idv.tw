@@ -698,6 +698,10 @@
   list-style: none;
 }
 
+:root[data-theme="rain98"] .archive-list li {
+  font-family: var(--code-font-family);
+}
+
 :root[data-theme="rain98"] .post-tags li{
   margin-right: 0.5rem;
   margin-bottom: 0.5rem;

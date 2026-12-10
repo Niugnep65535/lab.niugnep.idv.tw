@@ -1,6 +1,6 @@
 ---
 title: "歷年文章"
-layout: "archives"
+layout: "archive"
 url: "/archives/"
 build:
   list: never
