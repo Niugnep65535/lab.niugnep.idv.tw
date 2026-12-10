@@ -66,13 +66,6 @@ params:
     - 十二月的 [BlogBlog 同樂會](https://blogblog.club/party)：「[人際關係與頻率](https://blog.nudoragon.com/post/336/blogblog-party-relationship)」熱烈進行中！
     - 恭喜[龍女](https://blog.nudoragon.com/post/473)，[錄取了碩班](https://blog.nudoragon.com/post/473)！
 
-  colorThemes:
-  - name: 開發中
-    desc: 一個開發時使用的主題
-    theme: simple
-    color: beta
-    emoji: 🏗️
-
 hasCJKLanguage: true
 imaging:
   resampleFilter: lanczos

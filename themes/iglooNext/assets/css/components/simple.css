@@ -1,7 +1,5 @@
-/* 這裡的空值都是 placeholder，以免實做新主題發現有東西不存在，此外新內容也請加入，即使是空值 
-   data-color="beta" 只需要在定義顏色的時候定義即可 */
 /* === 基本變數 === */
-:root[data-theme="simple"][data-color="beta"]{
+:root{
   --font-family: "Noto Sans CJK TC", 
     "Noto Sans TC",
     "Microsoft JhengHei", 
@@ -18,20 +16,20 @@
   --blue: #0000ee;
 }
 /* === 基本樣式 === */
-:root[data-theme="simple"] body{
+:root body{
   font-family: var(--font-family);
   margin: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
-:root[data-theme="simple"] a{
+:root a{
   position: relative;
   display: inline-block;
   text-decoration: none;
 }
 
-:root[data-theme="simple"] a::after{
+:root a::after{
   content: "";
   position: absolute;
   left: 0;
@@ -44,111 +42,111 @@
   transition: transform 0.25s ease-out;
 }
 
-:root[data-theme="simple"] a:hover::after,
-:root[data-theme="simple"] a:focus-visible::after{
+:root a:hover::after,
+:root a:focus-visible::after{
   transform: scaleX(1);
 }
-:root[data-theme="simple"] img{
+:root img{
   max-width: 100%;
 }
-:root[data-theme="simple"] pre{
+:root pre{
   overflow-x: auto;
 }
 
 /* === 通用自訂內容 === */
 /* alert blockquote */
-:root[data-theme="simple"] .alert-title svg{
+:root .alert-title svg{
   max-width: 1rem;
   margin-right: 0.5rem;
 }
-:root[data-theme="simple"] blockquote{
+:root blockquote{
   border-left: 2px solid;
   margin: 0;
   padding-left: 1rem;
 }
-:root[data-theme="simple"] .alert-content{
+:root .alert-content{
   color: var(--text-color);
 }
-:root[data-theme="simple"] .alert-important, :root[data-theme="simple"] .alert-important .alert-title{
+:root .alert-important, :root .alert-important .alert-title{
   border-color: var(--purple);
   color: var(--purple);
 }
-:root[data-theme="simple"] .alert-caution, :root[data-theme="simple"] .alert-caution .alert-title{
+:root .alert-caution, :root .alert-caution .alert-title{
   border-color: var(--red);
   color: var(--red);
 }
-:root[data-theme="simple"] .alert-warning, :root[data-theme="simple"] .alert-warning .alert-title{
+:root .alert-warning, :root .alert-warning .alert-title{
   border-color: var(--yellow);
   color: var(--yellow);
 }
-:root[data-theme="simple"] .alert-tip, :root[data-theme="simple"] .alert-tip .alert-title{
+:root .alert-tip, :root .alert-tip .alert-title{
   border-color: var(--green);
   color: var(--green);
 }
-:root[data-theme="simple"] .alert-note, :root[data-theme="simple"] .alert-note .alert-title{
+:root .alert-note, :root .alert-note .alert-title{
   border-color: var(--blue);
   color: var(--blue);
 }
 /* .hints */
-:root[data-theme="simple"] .hints{
+:root .hints{
   font-size: 0.7rem;
   color: var(--sec-text-color);
 }
 
 /* 文章內文自訂元素的樣式預留位置。 */
-:root[data-theme="simple"] .rainbow{
+:root .rainbow{
 }
-:root[data-theme="simple"] .inline-icon{
+:root .inline-icon{
 }
-:root[data-theme="simple"] .rendered-blockquote{
+:root .rendered-blockquote{
 }
-:root[data-theme="simple"] .alert{
+:root .alert{
 }
-:root[data-theme="simple"] .alert-icon{
+:root .alert-icon{
 }
 
 /* === 頁首與頁尾樣式 === */
-:root[data-theme="simple"] #site-header{
+:root #site-header{
   background-color: var(--hf-bg-color);
   padding: 0.5rem;
 }
-:root[data-theme="simple"] #site-header{
+:root #site-header{
   display: flex;
 }
-:root[data-theme="simple"] #site-header *{
+:root #site-header *{
   font-size: 1rem;
   margin-top: 0;
   margin-bottom: 0;
   color: var(--text-color);
 }
-:root[data-theme="simple"] #site-header nav{
+:root #site-header nav{
   margin-left: auto;
 }
-:root[data-theme="simple"] #site-header-nav{
+:root #site-header-nav{
 }
-:root[data-theme="simple"] #site-header nav ul{
+:root #site-header nav ul{
   list-style-type: none;
   display: flex;
   gap: 0.5rem;
   margin-top: 0;
   margin-bottom: 0;
 }
-:root[data-theme="simple"] .active{
+:root .active{
 }
-:root[data-theme="simple"] .ancestor{
+:root .ancestor{
 }
-:root[data-theme="simple"] #menu-toggle{
+:root #menu-toggle{
   display: none;
 }
-:root[data-theme="simple"] #site-footer{
+:root #site-footer{
   background-color: var(--hf-bg-color);
   padding: 0.5rem;
 }
-:root[data-theme="simple"] #other-license{
+:root #other-license{
 }
 
 /* === 主要內容區塊 === */
-:root[data-theme="simple"] #site-main{
+:root #site-main{
   padding: 2ch;
   flex: 1;
   width: min(75ch, 100% - 4ch);
@@ -156,58 +154,58 @@
 }
 
 /* === 部落格文章串與文章 === */
-:root[data-theme="simple"] .blog-section{
+:root .blog-section{
   padding: 0.5rem;
   background-color: var(--section-bg-color);
   margin-bottom: 0.5rem;
   width: min(75ch, 100% - 1rem);
 }
-:root[data-theme="simple"] .tags-ul{
+:root .tags-ul{
   list-style-type: none;
   display: flex;
   gap: 0.5rem;
   padding-left: 0;
   margin-bottom: 0;
 }
-:root[data-theme="simple"] .archive-ul{
+:root .archive-ul{
   list-style-type: none;
   padding-left: 0;
 }
-:root[data-theme="simple"] .heading-anchor{
+:root .heading-anchor{
 }
-:root[data-theme="simple"] .code-block-wrapper{
+:root .code-block-wrapper{
 }
-:root[data-theme="simple"] .code-header{
+:root .code-header{
 }
-:root[data-theme="simple"] .code-lang{
+:root .code-lang{
 }
-:root[data-theme="simple"] .copy-code-btn{
+:root .copy-code-btn{
 }
-:root[data-theme="simple"] body:has(.toc) #site-main{
+:root body:has(.toc) #site-main{
   width: min(110ch, 100% - 4ch);
   display: grid;
   grid-template-columns: minmax(0, 75ch) 27ch;
   align-items: start;
 }
-:root[data-theme="simple"] body:has(.toc) #site-main .post-title{
+:root body:has(.toc) #site-main .post-title{
   grid-column: 1;
   grid-row: 1;
 }
 
-:root[data-theme="simple"] body:has(.toc) #site-main .post-content{
+:root body:has(.toc) #site-main .post-content{
   grid-column: 1;
   grid-row: 2;
 }
-:root[data-theme="simple"] body:has(.toc) #site-main .post-nav{
+:root body:has(.toc) #site-main .post-nav{
   grid-column: 1;
   grid-row: 3;
 }
-:root[data-theme="simple"] body:has(.toc) #site-main #comments-block{
+:root body:has(.toc) #site-main #comments-block{
   grid-column: 1;
   grid-row: 4;
 }
 
-:root[data-theme="simple"] body:has(.toc) #site-main .toc{
+:root body:has(.toc) #site-main .toc{
   grid-column: 2;
   grid-row: 1 / 3; /* 橫跨標題與內文兩列的高度 */
   position: sticky;
@@ -217,81 +215,81 @@
   margin-top: 1rem;
   margin-left: 0.5rem;
 }
-:root[data-theme="simple"] .post-nav{
+:root .post-nav{
   display: flex;
 }
-:root[data-theme="simple"] .post-nav *{
+:root .post-nav *{
   display: flex;
   flex-direction: column
 }
-:root[data-theme="simple"] .post-nav-next{
+:root .post-nav-next{
   margin-left: auto;
 }
-:root[data-theme="simple"] .post-title{
+:root .post-title{
 }
-:root[data-theme="simple"] .post-content{
+:root .post-content{
 }
-:root[data-theme="simple"] .post-nav-prev{
+:root .post-nav-prev{
 }
 @media (max-width: 75ch) {
-  :root[data-theme="simple"] body:has(.toc) #site-main{
+  :root body:has(.toc) #site-main{
     display: block;
   }
 }
 /* === 留言板 === */
-:root[data-theme="simple"] #comments-block{
+:root #comments-block{
   margin: 0.5rem 0;
   padding: 0.5rem;
   background-color: var(--section-bg-color);
   width: auto;
 }
-:root[data-theme="simple"] #comments-form{
+:root #comments-form{
   display: flex;
   flex-direction: column;
 }
-:root[data-theme="simple"] #comments-content{
+:root #comments-content{
   height: 10rem;
 }
-:root[data-theme="simple"] #comments-name{
+:root #comments-name{
 }
-:root[data-theme="simple"] #comments-email{
+:root #comments-email{
 }
-:root[data-theme="simple"] #comments-site{
+:root #comments-site{
 }
-:root[data-theme="simple"] #comments-password{
+:root #comments-password{
 }
-:root[data-theme="simple"] #comments-replying{
+:root #comments-replying{
 }
-:root[data-theme="simple"] #comments-replying-hint{
+:root #comments-replying-hint{
 }
-:root[data-theme="simple"] #comments-replying-cancel{
+:root #comments-replying-cancel{
 }
-:root[data-theme="simple"] #comments-submit{
+:root #comments-submit{
 }
-:root[data-theme="simple"] #comments-list{
+:root #comments-list{
 }
-:root[data-theme="simple"] #giscus-spawner{
+:root #giscus-spawner{
 }
-:root[data-theme="simple"] #giscus-container{
+:root #giscus-container{
 }
-:root[data-theme="simple"] .giscus{
+:root .giscus{
 }
-:root[data-theme="simple"] .comment-blocks, :root[data-theme="simple"] .reply-blocks{
+:root .comment-blocks, :root .reply-blocks{
   margin: 0.5rem 0;
   padding: 0.5rem;
   border: 1px solid var(--text-color);
   width: auto;
 }
-:root[data-theme="simple"] .comment-headers *{
+:root .comment-headers *{
   margin-right: 0.5rem;
 }
 
 /* === 搜尋功能 === */
-:root[data-theme="simple"] #search-btn{
+:root #search-btn{
   margin-left: 0.5rem;
   cursor: pointer;
 }
-:root[data-theme="simple"] #search-bg{
+:root #search-bg{
   position: fixed;
   width: 100%;
   height: 100vh;
@@ -300,7 +298,7 @@
   background-color: var(--bg-color);
   z-index: 1337;
 }
-:root[data-theme="simple"] #search-window{
+:root #search-window{
   position: fixed;
   top: 50%;
   left: 50%;
@@ -311,12 +309,12 @@
   background-color: var(--section-bg-color);
   z-index: 1338;
 }
-:root[data-theme="simple"] #search-input{
+:root #search-input{
   width: 100%;
   box-sizing: border-box;
   margin: 0 auto;
 }
-:root[data-theme="simple"] #search-output{
+:root #search-output{
   overflow-y: auto;
   height: min(25ch, calc(100dvh - 4ch));
   list-style-type: none;
@@ -325,102 +323,102 @@
 }
 
 /* === 首頁 === */
-:root[data-theme="simple"] body:has(#home-banner) #site-main{
+:root body:has(#home-banner) #site-main{
   width: min(110ch, 100% - 4ch);
 }
-:root[data-theme="simple"] #home-banner{
+:root #home-banner{
   height: 80vh;
   display: flex;
   flex-direction: column;
 }
-:root[data-theme="simple"] #home-slogan{
+:root #home-slogan{
   margin-top: auto;
 }
-:root[data-theme="simple"] #home-greeting{
+:root #home-greeting{
 }
-:root[data-theme="simple"] #home-social-links{
+:root #home-social-links{
   text-align: center;
   font-size: 2rem;
 }
-:root[data-theme="simple"] .home-bento-grid{
+:root .home-bento-grid{
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0.5rem;
 }
-:root[data-theme="simple"] .home-bento-card{
+:root .home-bento-card{
   grid-column: span var(--span); 
   background-color: var(--section-bg-color);
   padding: 0.5rem;
 }
-:root[data-theme="simple"] .float-up{
+:root .float-up{
 }
-:root[data-theme="simple"] .float-down{
+:root .float-down{
 }
-:root[data-theme="simple"] .noscript-tag{
+:root .noscript-tag{
 }
-:root[data-theme="simple"] .dont-observe{
+:root .dont-observe{
 }
-:root[data-theme="simple"] .home-skills-grid{
+:root .home-skills-grid{
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
 }
-:root[data-theme="simple"] .home-skill-icon{
+:root .home-skill-icon{
   font-size: 2rem;
 }
-:root[data-theme="simple"] .home-skill-item{
+:root .home-skill-item{
 }
-:root[data-theme="simple"] .home-music-preview{
+:root .home-music-preview{
 }
-:root[data-theme="simple"] .home-posts-flex{
+:root .home-posts-flex{
   display: flex;
   gap: 1rem;
   overflow-x: auto;
 }
-:root[data-theme="simple"] .home-post-card{
+:root .home-post-card{
   flex: 0 0 min(280px, 80vw);
 }
-:root[data-theme="simple"] .home-post-card:after{
+:root .home-post-card:after{
   display: none;
 }
-:root[data-theme="simple"] .home-project-grid{
+:root .home-project-grid{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
 }
-:root[data-theme="simple"] .home-project-card{
+:root .home-project-card{
   grid-column: span 1; 
 }
-:root[data-theme="simple"] .home-project-tags{
+:root .home-project-tags{
 }
-:root[data-theme="simple"] .home-project-footer{
+:root .home-project-footer{
 }
-:root[data-theme="simple"] .home-project-licenses{
+:root .home-project-licenses{
 }
-:root[data-theme="simple"] .home-project-license{
+:root .home-project-license{
 }
-:root[data-theme="simple"] .home-repo-link{
+:root .home-repo-link{
 }
-:root[data-theme="simple"] .home-slop-warning{
+:root .home-slop-warning{
 }
-:root[data-theme="simple"] .home-achievement-grid{
+:root .home-achievement-grid{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
 }
-:root[data-theme="simple"] .home-achievement-card{
+:root .home-achievement-card{
   background-color: var(--section-bg-color);
   padding: 0.5rem;
 }
-:root[data-theme="simple"] #victim{
+:root #victim{
 }
-:root[data-theme="simple"] #file{
+:root #file{
 }
-:root[data-theme="simple"] progress{
+:root progress{
   width: 100%;
 }
 @media (max-width: 600px) {
-  :root[data-theme="simple"] #site-header nav{
+  :root #site-header nav{
     display: flex;
     align-items: center;
     pointer-events: none;
@@ -433,84 +431,18 @@
     background-color: var(--bg-color);
     z-index: 1337;
   }
-  :root[data-theme="simple"] #site-header nav.is-open{
+  :root #site-header nav.is-open{
     pointer-events: auto;
     opacity: 1;
   }
-  :root[data-theme="simple"] #site-header nav ul{
+  :root #site-header nav ul{
     flex-direction: column;
     position: fixed;
     margin: auto 0;
   }
-  :root[data-theme="simple"] #menu-toggle{
+  :root #menu-toggle{
     display: block;
     margin-left: auto;
     cursor: pointer;
   }
-}
-
-:root[data-theme="simple"] #theme-toggle {
-  margin-left: 0.5rem;
-  cursor: pointer;
-}
-:root[data-theme="simple"] #theme-dialog {
-  background: var(--bg-color);
-  border: 1px solid var(--sec-text-color);
-  border-radius: 0.5rem;
-  color: var(--text-color);
-  max-width: min(32rem, calc(100vw - 2rem));
-  padding: 1.25rem;
-  width: 100%;
-  top: 20%;
-}
-:root[data-theme="simple"] #theme-dialog::backdrop {
-  background: rgb(0 0 0 / 0.5);
-}
-:root[data-theme="simple"] .theme-dialog__header {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-:root[data-theme="simple"] #theme-dialog-title {
-  font-size: 1.25rem;
-  margin: 0;
-}
-:root[data-theme="simple"] #theme-toggle-label {
-}
-:root[data-theme="simple"] #theme-dialog-description {
-}
-:root[data-theme="simple"] .theme-dialog__close {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  font-size: 1.5rem;
-}
-:root[data-theme="simple"] .theme-dialog__options {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-:root[data-theme="simple"] .theme-option {
-  background: var(--section-bg-color);
-  border: 2px solid transparent;
-  border-radius: 0.35rem;
-  color: inherit;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  text-align: left;
-}
-:root[data-theme="simple"] .theme-option[aria-pressed="true"] {
-  border-color: currentColor;
-}
-:root[data-theme="simple"] .theme-option__name {
-  font-weight: 700;
-}
-:root[data-theme="simple"] .theme-option__description {
-  color: var(--sec-text-color);
-  font-size: 0.875rem;
 }
