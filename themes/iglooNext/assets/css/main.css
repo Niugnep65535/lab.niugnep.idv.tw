@@ -1,2 +1,38 @@
-@import "components/simple.css";
+@import "themes/simple.css";
+@import "themes/bear.css";
+@import "themes/catppuccin.css";
+@import "themes/contrest.css";
+@import "themes/rain98.css";
+@import "themes/slopped.css";
 @import "https://www.nerdfonts.com/assets/css/webfont.css";
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 12s linear infinite;
+}
+
+.marquee-track span:after {
+  content: "✧";
+  margin: 0 0.5rem;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

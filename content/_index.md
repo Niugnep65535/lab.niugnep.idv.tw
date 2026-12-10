@@ -18,14 +18,21 @@
 
 你好，我是 Niugnep！歡迎來到我的小窩。
 
-以下是本站點一些頁面：
+<!-- csr -> 自製ssg -> papermod -> glassmod 
+-> stack -> hextra -> hextra catppuccin -> theme1 -> theme1 home
+-> theme2 -->
+這是我小窩的第十個版本，因為懶得弄所以就沿用了 Wiwi 的主頁面格式。以下是本站點一些頁面：
 <h2><a href="/blog">文章</a></h2>
+
 我的部落格文章都在這裡，也是主要更新的地方。
 
 我已經不怎麼使用社群軟體（剩下 bsky 跟 x），所以我想抒發心情時就會來這。
 
 > [!IMPORTANT] 限時活動
 > 第十二期 [BlogBlog 同樂會](https://blogblog.club/party/)：由[龍女](https://blog.nudoragon.com/)主持的[「人際關係與頻率」](https://blog.nudoragon.com/post/336/blogblog-party-relationship)正在熱烈進行中！如果你有部落格，也邀請你來投稿。
+
+<h3>最新文章</h3>
+{{< recent-posts >}}
 
 <h2>其它頁面</h2>
 

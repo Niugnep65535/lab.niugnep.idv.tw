@@ -1,9 +1,0 @@
-<div class="home-posts-flex">
-  {{ range $postPage := first 5 (where .Site.RegularPages "Section" "blog") }}
-    <a href="{{ $postPage.RelPermalink }}" class="home-bento-card home-post-card dont-observe">
-      <time datetime="{{ $postPage.Date.Format "2006-01-02" }}">{{ $postPage.Date.Format "2006-01-02" }}</time>
-      <h3>{{ $postPage.Title }}</h3>
-      <p>{{ $postPage.Summary | plainify | truncate 60 }}</p>
-    </a>
-  {{ end }}
-</div>

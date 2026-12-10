@@ -1,4 +1,4 @@
-<h1><a href="{{ site.BaseURL }}">{{ site.Title }}</a></h1>
+<a href="{{ site.BaseURL }}" id="logo">{{ site.Title }}</a>
 {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
 <a id="menu-toggle" onclick="document.getElementById('site-header-nav').classList.add('is-open');">☰</a>
 {{ partial "search.html" }}
