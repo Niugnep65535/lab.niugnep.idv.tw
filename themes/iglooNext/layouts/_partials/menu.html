@@ -14,6 +14,7 @@ Renders a menu for the given menu ID.
   <nav id="site-header-nav" onclick="this.classList.remove('is-open')">
     <ul>
       {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
+      <a id="search-btn" onclick="document.getElementById('search-bg').hidden = false; document.getElementById('search-window').hidden = false;">🔍</a>
     </ul>
   </nav>
 {{- end }}
