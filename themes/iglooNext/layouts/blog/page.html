@@ -8,14 +8,15 @@
     {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
   </header>
 
-  {{ if not .Params.toc }}
-    <aside class="toc">
-      <details close>
-        <summary>文章目錄</summary>
-        {{ .TableOfContents }}
-      </details>
-    </aside>
-  {{ end }}
+  <div class="post-layout">
+    {{ if not .Params.toc }}
+      <aside class="toc">
+        <details close>
+          <summary>文章目錄</summary>
+          {{ .TableOfContents }}
+        </details>
+      </aside>
+    {{ end }}
 
   <article class="post-content">
     {{ .Content }}
@@ -43,4 +44,5 @@
   {{ end }}
 
   {{ partial "comments.html" }}
+  </div>
 {{ end }}

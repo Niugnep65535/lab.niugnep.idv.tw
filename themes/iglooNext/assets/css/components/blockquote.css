@@ -1,5 +1,6 @@
 blockquote {
-    margin-left: 1rem;
+    margin: 0;
+    padding: 0.01rem;
     padding-left: 1rem;
     border-left: 2px solid var(--primary-color);
 }
@@ -13,11 +14,11 @@ blockquote {
 .alert-note .alert-title { color: var(--blue); }
 .alert-important .alert-title { color: var(--purple); }
 
-.alert-caution { border-color: var(--red); }
-.alert-warning { border-color: var(--yellow); }
-.alert-tip { border-color: var(--green); }
-.alert-note { border-color: var(--blue); }
-.alert-important { border-color: var(--purple); }
+.alert-caution { border-color: var(--red); background-color: var(--bg-red); }
+.alert-warning { border-color: var(--yellow); background-color: var(--bg-yellow); }
+.alert-tip { border-color: var(--green); background-color: var(--bg-green); }
+.alert-note { border-color: var(--blue); background-color: var(--bg-blue); }
+.alert-important { border-color: var(--purple); background-color: var(--bg-purple); }
 
 .alert-caution a { color: var(--red); }
 .alert-warning a { color: var(--yellow); }

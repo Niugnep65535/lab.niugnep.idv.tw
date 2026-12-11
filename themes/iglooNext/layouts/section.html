@@ -4,7 +4,7 @@
   <ul class="archive-ul">
   {{ range .Pages }}
     <li>
-      <code>{{ .Date | time.Format "2006-01-02" }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></code>
+      {{ .Date | time.Format "2006-01-02" }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
     </li>
     {{ end }}
   </ul>

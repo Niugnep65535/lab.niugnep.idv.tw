@@ -83,7 +83,7 @@ async function loadComments() {
     comments_noResponse.forEach(item => {
         const nameElement = document.createElement('a');
         const timeElement = document.createElement('time');
-        const replyElement = document.createElement('button');
+        const replyElement = document.createElement('a');
         const contentElement = document.createElement('div');
 
         // 1. 把留言轉為 HTML
@@ -116,6 +116,7 @@ async function loadComments() {
             document.getElementById('comments-replying').hidden = false;
             document.getElementById('comments-replying-hint').textContent = `正在回覆 ${item.nickname}`;
         });
+        replyElement.classList.add('comment-reply-btn');
         contentElement.innerHTML = cleanHtml;
 
         const repliesList = document.createElement('div');
@@ -123,7 +124,7 @@ async function loadComments() {
         replies.forEach(child => {
             const childNameElement = document.createElement('a');
             const childTimeElement = document.createElement('time');
-            const childReplyElement = document.createElement('button');
+            const childReplyElement = document.createElement('a');
             const childContentElement = document.createElement('div');
 
             // 1. 把留言轉為 HTML
@@ -150,6 +151,7 @@ async function loadComments() {
             childTimeElement.title = formatCommentTime(child.time);
             childTimeElement.textContent = timeAgo(child.time);
             childReplyElement.textContent = "回覆";
+            childReplyElement.classList.add('comment-reply-btn');
             childReplyElement.addEventListener('click', () => {
                 replyingTo = child.id;
                 document.getElementById('comments-replying').hidden = false;
@@ -235,7 +237,7 @@ submitButton.addEventListener('click', async function(e) {
         }
     }
     catch (err) {
-        alert("報了個錯，ㄏㄏ（開發者模式會寫理由）");
+        alert("報了個錯，ㄏㄏ（DevTools 會寫理由）");
         throw err;
     }
     finally {

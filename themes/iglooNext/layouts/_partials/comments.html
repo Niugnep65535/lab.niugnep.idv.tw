@@ -52,7 +52,7 @@ const res = await fetch(WORKER_URL, {
         "data-reactions-enabled": "1",
         "data-emit-metadata": "0",
         "data-input-position": "bottom",
-        "data-theme": "light",
+        "data-theme": "preferred_color_scheme",
         "data-lang": "zh-TW"
     };
 
@@ -65,7 +65,7 @@ const res = await fetch(WORKER_URL, {
     this.hidden = true;
     ' id="giscus-spawn-btn">載入 Giscus</button>
     <div id="giscus-spawner"></div>
-    <div id="giscus-container" style="background-color: #fff; padding: 0.5rem;" hidden>
+    <div id="giscus-container" hidden>
         <div class="giscus"></div>
     </div>
 </div>

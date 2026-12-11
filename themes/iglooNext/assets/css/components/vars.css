@@ -1,3 +1,6 @@
+/*
+*/
+
 :root {
     /* 日常歧視果粉 */    
     --font-family: 
@@ -6,29 +9,56 @@
         "Microsoft JhengHei",
         sans-serif;
     --mono-font-family:
-        Inconsolata,
+        "IBM Plex Mono",
         "Adwaita Mono",
         "Noto Sans Mono CJK TC",
         "Ubuntu Mono",
         "Consolas",
         monospace;
 
-    --main-bg-color: #FAF9F5;
-    --text-color: #292E2A;
-    --spec-bg-color: #ededed;
-    --code-bg-color: #f5f5f5;
-    --border-color: #a39e9e;
-    --button-color: #d3d3d3;
-    --button-hover-color: #c1c1c1;
-    --primary-color: #3D7A5D;
-    --secondary-color:rgb(82, 171, 128);
-    --red: #C84B4B;
-    --yellow: #B58124;
-    --green: #3D7A5D;
-    --blue: #3B6E8C;
-    --purple: #7A5C99;
+    --main-bg-color: rgb(255, 255, 255);;
+    --text-color: rgb(30, 30, 30);
+    --spec-bg-color: rgb(214, 214, 214);
+    --code-bg-color: rgb(245, 245, 245);
+    --code-block-bg-color: rgb(28, 29, 33);
+    --copy-code-btn-hover-color: rgb(56, 56, 56);
+    --code-block-text-color: rgb(255, 255, 255);
+    --border-color: rgb(238, 238, 238);
+    --button-color: rgb(245, 245, 245);
+    --button-hover-color: rgb(214, 214, 214);
+    --primary-color: #E89CFF;
+    --secondary-color: #EC4899;
+    --red: #cf222e;
+    --yellow: #9a6700;
+    --green: #1a7f37;
+    --blue: #0969da;
+    --purple: #8250df;
+    --bg-red: rgba(207,34,46,0.08);
+    --bg-yellow: rgba(154,103,0,0.08);
+    --bg-green: rgba(26,127,55,0.08);
+    --bg-blue: rgba(9,105,218,0.08);
+    --bg-purple: rgba(130,80,223,0.08);
 }
 
-:root[data-theme="dark"] {
-    --primary-color: #E89CFF;  /* 暫時不知道用啥，用了穎說她喜歡的紫色 */
+:root[data-color="dark"] {
+    --main-bg-color: rgb(29, 30, 32);
+    --text-color: rgb(218, 218, 219);
+    --spec-bg-color: rgb(65, 66, 68);
+    --code-bg-color: rgb(55, 56, 62);
+    --code-block-bg-color: rgb(46, 46, 51);
+    --border-color: rgb(51, 51, 51);
+    --button-color: rgb(55, 56, 62);
+    --button-hover-color: rgb(65, 66, 68);
+    --primary-color: #89B4FA;
+    --secondary-color: #F5C2E7;  /* a:hover 櫻花粉跳色 */
+    --red: #f85149;
+    --yellow: #d29922;
+    --green: #3fb950;
+    --blue: #4493f8;
+    --purple: #ab7df8;
+    --bg-red: rgba(248,81,73,0.12);
+    --bg-yellow: rgba(210,153,34,0.12);
+    --bg-green: rgba(63,185,80,0.12);
+    --bg-blue: rgba(68,147,248,0.12);
+    --bg-purple: rgba(171,125,248,0.12);
 }

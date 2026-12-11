@@ -1,5 +1,6 @@
 .blog-section {
-    background-color: var(--spec-bg-color);
     padding: 0.5rem 1rem;
     border-radius: 15px;
+    border: 2px solid var(--border-color);
+    margin: 0.5rem 0;
 }
