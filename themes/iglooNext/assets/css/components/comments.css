@@ -6,6 +6,7 @@
 #comments-submit,
 #giscus-spawn-btn {
     margin-top: 0.25rem;
+    color: var(--code-block-text-color);
 }
 .comment-headers {
     display: flex;

@@ -1,6 +1,7 @@
 var toggleBtn;
 
-function toggleBtnClicked() {
+function toggleBtnClicked(e) {
+    if (e) e.preventDefault();
     const current = document.documentElement.getAttribute('data-color');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-color', next);
@@ -10,21 +11,31 @@ function toggleBtnClicked() {
 
 function init() {
     toggleBtn = document.getElementById('theme-toggle');
-    toggleBtn.addEventListener('click', toggleBtnClicked);
+    if (toggleBtn) {
+        toggleBtn.style.cursor = 'pointer'; // 因為 <a> 沒有 href，補上手指游標提示可點擊
+        toggleBtn.addEventListener('click', toggleBtnClicked);
+    }
 
     const theme = localStorage.getItem('blog-theme');
     if (theme === null) {
         const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-color', isDarkMode ? 'dark' : 'light');
-        updateBtnText(isDarkMode ? 'dark' : 'light')
+        const initial = isDarkMode ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-color', initial);
+        updateBtnText(initial);
     } else {
         document.documentElement.setAttribute('data-color', theme);
-        updateBtnText(theme)
+        updateBtnText(theme);
     }
 }
 
 function updateBtnText(theme) {
-    toggleBtn.textContent = theme !== 'dark' ? '☀️' : '🌙';
+    if (toggleBtn) {
+        toggleBtn.textContent = theme !== 'dark' ? '🌻' : '🌿';
+    }
 }
 
-document.addEventListener("DOMContentLoaded", init);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}

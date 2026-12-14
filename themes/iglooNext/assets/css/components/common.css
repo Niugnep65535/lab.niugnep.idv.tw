@@ -38,6 +38,7 @@ img {
 .code-header {
     padding: 0.5rem;
     font-family: var(--mono-font-family);
+    background-color: var(--copy-code-btn-hover-color);
 }
 .code-header button {
     background-color: var(--code-block-bg-color);
@@ -124,4 +125,110 @@ textarea {
 
 li {
     margin: 0.4rem 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    color: var(--text-color);
+    background: var(--main-bg-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    font-size: 14px;
+}
+
+/* Table Header */
+
+thead {
+    background: var(--spec-bg-color);
+}
+
+th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+
+    color: var(--text-color);
+    background: var(--spec-bg-color);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Table Body */
+
+td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Remove last row border */
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Hover Effect */
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background: var(--spec-bg-color);
+}
+
+/* Alternating Rows (Optional) */
+
+tbody tr:nth-child(even) {
+    background: var(--code-bg-color);
+}
+
+tbody tr:nth-child(even):hover {
+    background: var(--spec-bg-color);
+}
+
+/* Links */
+
+table a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+table a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* Code inside Table */
+
+table code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--code-bg-color);
+    font-family: var(--mono-font-family);
+}
+
+/* Responsive */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    table {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 9px 12px;
+    }
 }

@@ -74,6 +74,7 @@
   padding: 0.5rem;
   overflow-y: auto;
   flex: 1;
+  font-size: 1rem;
 }
 
 /* 沒有結果時隱藏內距，避免下面多一塊空白 */

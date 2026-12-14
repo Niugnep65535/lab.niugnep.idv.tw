@@ -31,7 +31,7 @@ menu:
       weight: 2
 
     - name: "📕"
-      url: /docs
+      url: /note
       weight: 3
 
     - name: "🔗"
